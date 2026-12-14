@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Vazirmatn', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --surface-canvas: #F4F8FF;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #EDF4FF;
+    --border-hairline: rgba(29, 78, 216, 0.11);
+    --text-primary: #0B1B36;
+    --text-secondary: #334155;
+    --text-muted: #5B6E8C;
+    --accent-royal: #1D4ED8;
+    --accent-ocean: #0284C7;
+    --accent-sky: #0EA5E9;
+    --accent-turquoise: #0D9488;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F4F8FF;
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% -8%, rgba(14, 165, 233, 0.12), transparent 68%),
+      radial-gradient(ellipse 65% 40% at 15% 18%, rgba(29, 78, 216, 0.06), transparent 62%),
+      linear-gradient(180deg, #FFFFFF 0%, #F4F8FF 34%, #EFF6FF 100%);
+    min-height: 100vh;
+    color: #0B1B36;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified White & Blue Scientific Card Surfaces (Single-Elevation Depth) */
+.seismic-panel {
+  background: #FFFFFF;
+  border: 1px solid rgba(29, 78, 216, 0.11);
+  box-shadow: 0 8px 28px -14px rgba(15, 58, 128, 0.12), 0 1px 3px rgba(15, 58, 128, 0.04);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.seismic-panel-elevated {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+  border: 1px solid rgba(2, 132, 199, 0.18);
+  box-shadow: 0 16px 38px -16px rgba(29, 78, 216, 0.18), 0 2px 6px rgba(15, 58, 128, 0.05);
+}
+
+.seismic-subsurface {
+  background: #F3F8FF;
+  border: 1px solid rgba(29, 78, 216, 0.09);
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: pageFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Leaflet Bright Scientific Platform Theme Overrides */
+.leaflet-container {
+  direction: ltr !important;
+  width: 100%;
+  height: 100%;
+  background: #E8F1FC !important;
+  font-family: var(--font-sans) !important;
+  outline: none;
+}
+
+.leaflet-container img.leaflet-tile,
+.leaflet-container img.leaflet-image-layer {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #FFFFFF !important;
+  color: #0B1B36 !important;
+  border: 1px solid rgba(29, 78, 216, 0.16);
+  box-shadow: 0 12px 30px -8px rgba(15, 58, 128, 0.22) !important;
+}
+
+.leaflet-popup-content {
+  margin: 11px 14px !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+
+.leaflet-popup-close-button {
+  color: #64748B !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #1D4ED8 !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: #1E3A5F !important;
+  border-color: rgba(29, 78, 216, 0.16) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #EFF6FF !important;
+  color: #1D4ED8 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #475569 !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #0284C7 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #0B1B36 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .seismic-panel,
+  .seismic-panel-elevated {
+    box-shadow: none !important;
+    border: 1px solid #CBD5E1 !important;
+    break-inside: avoid;
+  }
+
+  .print-unclip {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+

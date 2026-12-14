@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>لرزه‌نگار ایران | SEISMO IRAN</title>
+    <script type="text/javascript">
+      var segmentCount = 1;
+      var l = window.location;
+      var pathSegmentsToKeep = l.pathname.split('/').slice(0, 1 + segmentCount).join('/');
+      var redirectPath = l.protocol + '//' + l.host + pathSegmentsToKeep + '/?p=' +
+        l.pathname.slice(pathSegmentsToKeep.length).split('/').slice(1).join('/').replace(/&/g, '~and~') +
+        (l.search ? '&q=' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        l.hash;
+      window.location.replace(redirectPath);
+    </script>
+  </head>
+  <body>
+    <div style="text-align: center; padding: 40px; font-family: Vazirmatn, sans-serif;">
+      <h3>در حال هدایت به سامانه لرزه‌نگار ایران...</h3>
+    </div>
+  </body>
+</html>

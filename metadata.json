@@ -1,0 +1,6 @@
+{
+  "name": "SEISMO IRAN",
+  "description": "سامانه هوشمند پایش و هشدار سریع زمین‌لرزه ایران — انجمن علمی زمین‌شناسی دانشگاه بین‌المللی امام خمینی (ره)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
