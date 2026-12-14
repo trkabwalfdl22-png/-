@@ -33,7 +33,7 @@ jobs:
       - name: Build production app
         run: npx vite build --bypass-lock
         env:
-          VITE_BASE_PATH: '/seismo-iran/'
+          VITE_BASE_PATH: '/sismoiran123/'
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

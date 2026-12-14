@@ -7,7 +7,7 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
-    base: '/seismo-iran/',
+    base: '/sismoiran123/',
     plugins: [
       react(),
       tailwindcss(),
