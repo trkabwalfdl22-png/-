@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Vazirmatn", Tahoma, system-ui, sans-serif;
+  --font-sans: "Vazirmatn", Tahoma, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-fa: "Vazirmatn", Tahoma, sans-serif;
+
+  --color-obsidian: #0e1317;
+  --color-slate-panel: #151c22;
+  --color-slate-border: #2a343d;
+  --color-ochre: #c89143;
+  --color-ochre-bright: #e0a854;
+  --color-malachite: #4fa287;
+  --color-bone: #ece9e1;
+  --color-stone-muted: #98a2aa;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    direction: rtl;
+    font-family: var(--font-fa);
+    background-color: #0e1317;
+    color: #ece9e1;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.font-persian {
+  font-family: var(--font-fa);
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.ltr-tech {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.geo-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.geo-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 19, 22, 0.45);
+}
+.geo-scroll::-webkit-scrollbar-thumb {
+  background: rgba(200, 145, 67, 0.38);
+  border-radius: 3px;
+}
+.geo-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 145, 67, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

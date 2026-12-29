@@ -1,0 +1,6 @@
+{
+  "name": "GEO FRONTIER",
+  "description": "First-person 3D geological exploration, survival, and mining simulation developed by the Geological Sciences Scientific Association, Imam Khomeini International University (IKIU).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

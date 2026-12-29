@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مرزهای زمین | GEO FRONTIER</title>
+    <script>
+      // Single-page application fallback redirect for GitHub Pages refresh/deep links.
+      // Preserves repository subpath when hosted at https://<user>.github.io/<repo>/.
+      (function () {
+        var loc = window.location;
+        var pathParts = loc.pathname.split('/').filter(Boolean);
+        var isGithubPagesProject =
+          loc.hostname.endsWith('github.io') && pathParts.length > 0;
+        var basePath = isGithubPagesProject ? '/' + pathParts[0] + '/' : '/';
+        if (loc.pathname !== basePath && !loc.pathname.endsWith('/index.html')) {
+          sessionStorage.setItem('geo_frontier_redirect', loc.pathname + loc.search + loc.hash);
+          loc.replace(basePath);
+        }
+      })();
+    </script>
+  </head>
+  <body style="margin:0;background:#0e1317;color:#ece9e1;font-family:Tahoma,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;">
+    <p>در حال انتقال به مرزهای زمین…</p>
+  </body>
+</html>
